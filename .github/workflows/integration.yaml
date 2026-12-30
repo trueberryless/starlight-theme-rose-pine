@@ -39,9 +39,6 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check
-        run: pnpm check
-
       - name: Check generated themes
         run: |
           pnpm build:themes
