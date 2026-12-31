@@ -39,5 +39,8 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Check
-        run: pnpm check
+      - name: Check generated themes
+        run: |
+          pnpm build:themes
+          git add --all packages/starlight-theme-rose-pine/themes
+          git diff --cached --exit-code
